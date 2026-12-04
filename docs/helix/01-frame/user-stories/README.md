@@ -16,8 +16,8 @@ claim them for FEAT-003/FEAT-004 stories.
 
 ## Story-File Convention
 
-Derived from the catalog artifact at
-`.ddx/plugins/helix/workflows/activities/01-frame/artifacts/user-stories/{template.md,prompt.md,meta.yml}`.
+Derived from the catalog artifact in the centrally installed HELIX plugin at
+`workflows/activities/01-frame/artifacts/user-stories/{template.md,prompt.md,meta.yml}`.
 
 ### File path pattern
 

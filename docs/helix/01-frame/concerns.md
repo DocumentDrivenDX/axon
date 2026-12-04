@@ -18,19 +18,21 @@ are not principles, requirements, ADRs, test plans, or implementation tasks.
 
 | Concern | Source | Areas | Why Active | Key Practices |
 |---------|--------|-------|------------|---------------|
-| rust-cargo | library (`.ddx/plugins/helix/workflows/concerns/rust-cargo`) | `area:all` (server/core; everything except `area:ui` and `area:website`) | Axon is implemented in Rust as a Cargo workspace; every crate, test, and CI gate flows through the Rust toolchain. | Pinned toolchain (`rust-toolchain.toml`); `#![forbid(unsafe_code)]` in library crates; `cargo clippy -- -D warnings`; `cargo fmt`; `cargo deny` checks; workspace-level dependency declarations. |
-| typescript-bun | library (`.ddx/plugins/helix/workflows/concerns/typescript-bun`) | `area:ui` only | The admin web UI (`ui/`) is a SvelteKit + TypeScript app run with Bun; it is the single non-Rust implementation surface. | `cd ui && bun run typecheck && bun run lint && bun test && bun run build` quality gate; Bun as package manager and script runner; Vite bundling via SvelteKit; TypeScript throughout. |
-| security-owasp | library (`.ddx/plugins/helix/workflows/concerns/security-owasp`) | `area:all` (cross-cutting, both stacks) | Axon is an auditable transactional store for agentic apps; authn/authz, input validation, and audit integrity are core product properties, not add-ons. | Tailscale-delegated identity (ADR-005); deny-by-default RBAC on all axum/tonic handlers; JSON Schema validation on entity write paths; parameterized SQL only; per-actor rate limiting; structured non-leaking errors; immutable audit log (axon-audit); no secrets in source control; `cargo deny check advisories` + secrets scanning in CI. |
-| hugo-hextra | library (`.ddx/plugins/helix/workflows/concerns/hugo-hextra`) | `area:website` | The product microsite lives in `website/` and is built with Hugo + the Hextra theme. | `cd website && hugo --gc --minify` must build without errors; Hugo 0.159.2 extended pinned in CI; Hextra v0.12.1 via Hugo Modules; base URL `https://DocumentDrivenDX.github.io/axon/`. |
-| demo-asciinema | library (`.ddx/plugins/helix/workflows/concerns/demo-asciinema`) | `area:website`, `area:cli` | CLI demo reels are recorded with asciinema and embedded in the microsite. | Demo sources in `docs/demos/quickstart/` (script, Dockerfile, recordings); cast output at `website/static/demos/quickstart.cast`; record via `docker build -t axon:recording docs/demos/quickstart/ && docker run --rm -v $(pwd)/website/static/demos:/recordings axon:recording`; terminal dimensions 100 cols × 35 rows. |
+| rust-cargo | library (`<helix-plugin>/workflows/concerns/rust-cargo`) | `area:all` (server/core; everything except `area:ui` and `area:website`) | Axon is implemented in Rust as a Cargo workspace; every crate, test, and CI gate flows through the Rust toolchain. | Pinned toolchain (`rust-toolchain.toml`); `#![forbid(unsafe_code)]` in library crates; `cargo clippy -- -D warnings`; `cargo fmt`; `cargo deny` checks; workspace-level dependency declarations. |
+| typescript-bun | library (`<helix-plugin>/workflows/concerns/typescript-bun`) | `area:ui` only | The admin web UI (`ui/`) is a SvelteKit + TypeScript app run with Bun; it is the single non-Rust implementation surface. | `cd ui && bun run typecheck && bun run lint && bun test && bun run build` quality gate; Bun as package manager and script runner; Vite bundling via SvelteKit; TypeScript throughout. |
+| security-owasp | library (`<helix-plugin>/workflows/concerns/security-owasp`) | `area:all` (cross-cutting, both stacks) | Axon is an auditable transactional store for agentic apps; authn/authz, input validation, and audit integrity are core product properties, not add-ons. | Tailscale-delegated identity (ADR-005); deny-by-default RBAC on all axum/tonic handlers; JSON Schema validation on entity write paths; parameterized SQL only; per-actor rate limiting; structured non-leaking errors; immutable audit log (axon-audit); no secrets in source control; `cargo deny check advisories` + secrets scanning in CI. |
+| hugo-hextra | library (`<helix-plugin>/workflows/concerns/hugo-hextra`) | `area:website` | The product microsite lives in `website/` and is built with Hugo + the Hextra theme. | `cd website && hugo --gc --minify` must build without errors; Hugo 0.159.2 extended pinned in CI; Hextra v0.12.1 via Hugo Modules; base URL `https://DocumentDrivenDX.github.io/axon/`. |
+| demo-asciinema | library (`<helix-plugin>/workflows/concerns/demo-asciinema`) | `area:website`, `area:cli` | CLI demo reels are recorded with asciinema and embedded in the microsite. | Demo sources in `docs/demos/quickstart/` (script, Dockerfile, recordings); cast output at `website/static/demos/quickstart.cast`; record via `docker build -t axon:recording docs/demos/quickstart/ && docker run --rm -v $(pwd)/website/static/demos:/recordings axon:recording`; terminal dimensions 100 cols × 35 rows. |
 
-> **Setup gap**: the concern package directories referenced above exist in the
-> plugin (`.ddx/plugins/helix/workflows/concerns/`) but are currently **empty**
-> — `rust-cargo`, `typescript-bun`, `security-owasp`, `hugo-hextra`,
-> `demo-asciinema`, and `e2e-playwright` contain no `concern.md` or
-> `practices.md` (compare `auth-local-sessions`, which ships both). Until the
-> plugin sync is repaired, the practices recorded in this file are the
-> authoritative copy.
+> **Plugin source**: concern packages resolve from the centrally installed
+> HELIX plugin; `<helix-plugin>` above means that plugin's root, not a path in
+> this repository. The vendored copy that used to live at `.ddx/plugins/helix/`
+> (helix 0.13.1) shipped these directories empty and has been removed. The
+> central install (helix 0.25.0) ships `concern.md` and `practices.md` for
+> `rust-cargo`, `typescript-bun`, `security-owasp`, `hugo-hextra`,
+> `demo-asciinema`, and `e2e-playwright`. The Key Practices column has not yet
+> been reconciled against those files; until it is, the practices recorded in
+> this file are the authoritative copy.
 
 ## Project Overrides
 
@@ -75,7 +77,7 @@ This project uses the following area labels for concern scoping:
 
 ## Slot Records
 
-Exclusive-slot resolution per `.ddx/plugins/helix/workflows/concerns/slots.yml`
+Exclusive-slot resolution per the HELIX plugin's `workflows/concerns/slots.yml`
 (resolution order: operator override → shipped default → recorded assumption).
 Operator overrides are recorded in `docs/helix/01-frame/concerns.local.yml`.
 

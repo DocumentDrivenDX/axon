@@ -2,7 +2,7 @@
 #
 # Read during high-autonomy concern selection, before concerns.md exists.
 # Resolution order per needed exclusive slot (see
-# .ddx/plugins/helix/workflows/concerns/slots.yml):
+# workflows/concerns/slots.yml in the centrally installed HELIX plugin):
 #   operator override (this file) -> shipped default -> recorded assumption.
 #
 # slots.yml does not prescribe a key structure for this file beyond its
