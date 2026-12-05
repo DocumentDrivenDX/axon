@@ -3,6 +3,16 @@
 
 [advisories]
 version = 2
+# Baseline of advisories present when the PR advisory gate was added
+# (2026-12-04, axon-70fc58ef). Each entry names the bead that removes it;
+# anything not listed here fails `cargo deny check advisories` on every PR.
+ignore = [
+    { id = "RUSTSEC-2026-0459", reason = "libsqlite3-sys 0.30 bundles SQLite < 3.54 via sqlx 0.8; local-only (crafted db + -wal pair), axon opens only its own files. Fix: sqlx 0.9, axon-f9a3b7d7" },
+    { id = "RUSTSEC-2026-0542", reason = "humantime unmaintained; one RFC 3339 call in axon-server. Replace: axon-3a7c2b1b" },
+    { id = "RUSTSEC-2024-0449", reason = "unsafe-libyaml unmaintained via deprecated serde_yaml 0.9. Replace: axon-3a7c2b1b" },
+    { id = "RUSTSEC-2026-0440", reason = "astral-tokio-tar unmaintained; dev-only via testcontainers. Track upstream: axon-3a7c2b1b" },
+    { id = "RUSTSEC-2026-0543", reason = "chrono unmaintained; dev-only via axum-test/expect-json. Track upstream: axon-3a7c2b1b" },
+]
 
 [licenses]
 version = 2

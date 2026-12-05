@@ -15,19 +15,20 @@
 		"test:e2e:postgres": "cd .. && AXON_E2E_STORAGE=postgres scripts/test-ui-e2e-docker.sh",
 		"test:e2e:sqlite": "cd .. && AXON_E2E_STORAGE=sqlite scripts/test-ui-e2e-docker.sh",
 		"check:story-coverage": "bun scripts/check-story-coverage.ts",
-		"check:covers": "bun scripts/check-covers.ts"
+		"check:covers": "bun scripts/check-covers.ts",
+		"audit": "bash scripts/audit.sh"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^1.9.4",
 		"@playwright/test": "^1.59.1",
 		"@sveltejs/adapter-static": "^3.0.0",
-		"@sveltejs/kit": "^2.0.0",
+		"@sveltejs/kit": "^2.70.4",
 		"@types/bun": "^1.3.11",
 		"@types/node": "^24.0.0",
 		"svelte": "^5.0.0",
 		"svelte-check": "^4.0.0",
 		"typescript": "^5.0.0",
-		"vite": "^6.0.0"
+		"vite": "^6.4.6"
 	},
 	"type": "module"
 }

@@ -1,8 +1,11 @@
 name: CI
 
 # PR tier is deliberately light: fmt + clippy + unit tests (one job), plus UI/SDK
-# checks only when those trees change. Heavy suites (Kafka, Postgres/storage
-# conformance, e2e, consumer gate, cargo-deny/machete, installer) live in
+# checks only when those trees change. The Rust job also runs `cargo deny check
+# advisories` and the UI step runs `bun run audit`. Secrets scanning lives in
+# secrets.yml, which has no paths-ignore so docs-only PRs are scanned too.
+# Heavy suites (Kafka, Postgres/storage conformance, e2e, consumer gate, full
+# cargo-deny/machete, installer) live in
 # heavy.yml and run on release tags, weekly, manual dispatch, or when a PR has
 # the `ci:full` label.
 #
@@ -70,6 +73,12 @@ jobs:
       - name: Install protoc
         run: sudo apt-get update && sudo apt-get install -y protobuf-compiler
       - run: cargo fmt --all -- --check
+      # Dependency advisories on every PR; the baseline lives in deny.toml
+      # [advisories].ignore. Full `cargo deny check` stays in heavy.yml.
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-deny
+      - run: cargo deny check advisories
       # clippy subsumes `cargo check`
       - run: cargo clippy --workspace --no-deps -- -D warnings -D clippy::todo -D clippy::unimplemented -D clippy::dbg_macro -D clippy::print_stdout -D clippy::unwrap_used
       # Postgres-backed tests run in the heavy storage-conformance job
@@ -104,6 +113,7 @@ jobs:
         run: |
           cd ui
           bun install
+          bun run audit
           bun run typecheck
           bun run lint
           bun test src/
