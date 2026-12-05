@@ -1,0 +1,21 @@
+# gitleaks configuration (axon-8d3e3e43). Extends the default rule set.
+# Real findings that must stay visible are pinned by fingerprint in
+# .gitleaksignore instead of being allowlisted here.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Removed vendored HELIX copies: example docs, a 40-hex git SHA in an agent transcript, and an sk_test_ fixture for HELIX's own secret-detection tests"
+paths = [
+    '''^\.ddx/plugins/helix/''',
+    '''^\.agents/skills/helix/''',
+    '''^\.claude/skills/helix/''',
+]
+
+[[allowlists]]
+description = "GraphQL idempotency keys in test queries are not credentials"
+regexTarget = "line"
+regexes = [
+    '''^\s*idempotencyKey:\s*"consumer-[a-z0-9-]+"\s*$''',
+]

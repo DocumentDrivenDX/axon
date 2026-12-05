@@ -1,0 +1,5 @@
+# Pinned real findings (gitleaks fingerprints). Keep each entry annotated.
+# e1428bae committed ddx tsnet state (Tailscale machine key, logtail PrivateID)
+# to this public repo on 2026-05-02. Untracked 2026-12-04; history cannot be
+# rewritten, so the identity is treated as compromised. Rotation: axon-5396a755.
+e1428bae82fd7388d24f981e6fcbc007a527f2f5:.ddx/tsnet/tailscaled.state:generic-api-key:2
